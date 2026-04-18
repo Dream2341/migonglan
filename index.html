@@ -421,9 +421,9 @@ const prizes = [
     desc:`<ul><li>户外财商PBL项目式课程 3小时</li><li>走出教室，在真实场景中学习财商知识</li><li>项目式学习，培养独立思考与决策能力</li><li>适合6-12岁孩子参加</li></ul>` },
   { name:'PBL精品课(2课时)', level:'二等奖', prob:15, emoji:'📚', color:'#2E7D32',
     desc:`<ul><li>PBL项目式学习精品课 2课时</li><li>以真实问题驱动的项目式学习体验</li><li>培养"会学习、会思考、会应用"的能力</li><li>小班制教学，个性化指导</li></ul>` },
-  { name:'PBL启蒙阅读体验课(1节)', level:'三等奖', prob:30, emoji:'📖', color:'#1565C0',
+  { name:'PBL启蒙阅读体验课(1节)', level:'三等奖', prob:50, displayProb:30, emoji:'📖', color:'#1565C0',
     desc:`<ul><li>PBL启蒙阅读体验课 1节</li><li>趣味阅读 + 互动讨论 + 创意表达</li><li>激发孩子的阅读兴趣和想象力</li><li>专业老师带领，寓教于乐</li></ul>` },
-  { name:'盲盒种子', level:'四等奖', prob:45, emoji:'🌱', color:'#6A1B9A',
+  { name:'盲盒种子', level:'四等奖', prob:25, displayProb:45, emoji:'🌱', color:'#6A1B9A',
     desc:`<ul><li>迷宫蓝精选神秘盲盒种子 1份</li><li>种下一颗种子，见证生命的奇迹</li><li>培养孩子的观察力和责任心</li><li>随机品种，充满惊喜！</li></ul>` },
 ];
 
@@ -435,7 +435,7 @@ prizes.forEach((p,i) => {
   const row = document.createElement('div'); row.className = 'prize-row';
   const bc = p.color==='rainbow' ? 'prize-badge rainbow' : 'prize-badge';
   const bs = p.color==='rainbow' ? '' : `style="background:${p.color}"`;
-  row.innerHTML = `<div class="${bc}" ${bs}>${p.level}</div><div class="prize-name">${p.emoji} ${p.name}</div><div class="prize-prob">${p.prob}%</div>`;
+  row.innerHTML = `<div class="${bc}" ${bs}>${p.level}</div><div class="prize-name">${p.emoji} ${p.name}</div><div class="prize-prob">${p.displayProb!==undefined?p.displayProb:p.prob}%</div>`;
   prizeListEl.appendChild(row);
 });
 
